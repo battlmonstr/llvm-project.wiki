@@ -45,14 +45,14 @@ Use this command to measure the churn:
 1. Checkout the `objc-rules` branch.
 1. Generate an Xcode project using:
 
-        mkdir build && cd build
-        cmake -G Xcode -DLLVM_ENABLE_PROJECTS=clang ../llvm
+        cd llvm && mkdir -p build/xcode && cd build/xcode
+        cmake -G Xcode -DLLVM_ENABLE_PROJECTS=clang ../..
 
-1. Open the project `build/LLVM.xcodeproj`
+1. Open the project `llvm/build/xcode/LLVM.xcodeproj`
 1. Autogenerate schemes and select `clang-format` target.
 1. Run it.
 
-The output is produced at `build/Debug/bin/clang-format`.
+The output is produced at `llvm/build/xcode/Debug/bin/clang-format`.
 
 ## Debugging
 
