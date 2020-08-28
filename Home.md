@@ -66,3 +66,14 @@ and add the following to the "Arguments passed on launch":
 The last one is a file you need to create containing some sample code to format.
 Make sure to also put a `.clang-format` file inside the same directory - `/Users/xxx/Desktop/objcfmt`.
 
+## Release build
+
+	cd llvm && mkdir -p build/release && cd build/release
+	cmake -G Ninja -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_THREADS=NO ../..
+	ninja clang-format
+
+The output is produced at `llvm/build/release/bin/clang-format`.
+
+See also:
+https://chromium.googlesource.com/chromium/src.git/+/master/docs/updating_clang_format_binaries.md
+
